@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TwoDays — Настройки</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="index.html" class="logo">TwoDays</a>
+            <div class="nav-links">
+                <a href="index.html">Задачи</a>
+                <a href="about.html">О проекте</a>
+                <a href="settings.html" class="active">Настройки</a>
+            </div>
+        </div>
+
+        <div class="settings">
+            <h1>Настройки</h1>
+            
+            <div class="setting-item">
+                <label>Категории</label>
+                <div id="categoriesList"></div>
+                <div class="add-category">
+                    <input type="text" id="newCategory" placeholder="Новая категория">
+                    <button id="addCategoryBtn">➕</button>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <label>Тема</label>
+                <select id="themeSelect">
+                    <option value="light">Светлая</option>
+                    <option value="dark">Темная</option>
+                </select>
+            </div>
+
+            <button id="clearTasksBtn" class="danger">Очистить все задачи</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

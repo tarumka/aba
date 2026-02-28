@@ -1,0 +1,657 @@
+/* style.css - красивый и легкий */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    min-height: 100vh;
+    transition: background 0.3s ease;
+}
+
+body.dark {
+    background: linear-gradient(135deg, #2b2b2b 0%, #1a1a1a 100%);
+}
+
+body.dark .container {
+    background: #2d2d2d;
+    color: #fff;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+body.dark .task-item {
+    background: #3a3a3a;
+}
+
+body.dark .filter {
+    background: #3a3a3a;
+    color: #ddd;
+    border-color: #555;
+}
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Навигация */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #f0f0f0;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.nav-links {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-links a {
+    padding: 8px 18px;
+    text-decoration: none;
+    color: #666;
+    border-radius: 30px;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+.nav-links a.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Форма добавления */
+.add-task {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.add-task input {
+    flex: 2;
+    min-width: 200px;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+.add-task input:focus {
+    outline: none;
+    border-color: #764ba2;
+    box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+    transform: scale(1.02);
+}
+
+.add-task select {
+    flex: 1;
+    min-width: 100px;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.add-task select:hover {
+    border-color: #764ba2;
+}
+
+.add-task button {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.add-task button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+.add-task button:active {
+    transform: translateY(0);
+}
+
+/* Фильтры */
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    animation: fadeIn 0.7s ease;
+}
+
+.filter {
+    padding: 10px 20px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.filter:hover {
+    border-color: #764ba2;
+    transform: translateY(-2px);
+}
+
+.filter.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.filters select {
+    padding: 10px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 30px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.filters select:hover {
+    border-color: #764ba2;
+    transform: translateY(-2px);
+}
+
+/* Задачи */
+#taskList {
+    min-height: 200px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 16px;
+    margin-bottom: 10px;
+    animation: slideIn 0.4s ease;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.task-item:hover {
+    transform: translateX(5px) scale(1.02);
+    border-color: #764ba2;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.task-item.done {
+    opacity: 0.7;
+    background: #f1f3f5;
+}
+
+.task-item.done .task-text {
+    text-decoration: line-through;
+    color: #868e96;
+}
+
+.task-check {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: #764ba2;
+    transition: transform 0.2s;
+}
+
+.task-check:hover {
+    transform: scale(1.2);
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-text {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.task-meta {
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.category {
+    background: linear-gradient(135deg, #e0e0e0, #d0d0d0);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+    color: #333;
+}
+
+.priority-low { 
+    color: #2b8a3e;
+    font-weight: 500;
+    position: relative;
+    padding-left: 15px;
+}
+.priority-low::before {
+    content: "●";
+    position: absolute;
+    left: 0;
+    color: #2b8a3e;
+    animation: pulse 2s infinite;
+}
+
+.priority-medium { 
+    color: #e67700;
+    font-weight: 500;
+    padding-left: 15px;
+    position: relative;
+}
+.priority-medium::before {
+    content: "●";
+    position: absolute;
+    left: 0;
+    color: #e67700;
+    animation: pulse 2s infinite;
+}
+
+.priority-high { 
+    color: #c92a2a;
+    font-weight: 500;
+    padding-left: 15px;
+    position: relative;
+}
+.priority-high::before {
+    content: "●";
+    position: absolute;
+    left: 0;
+    color: #c92a2a;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.task-actions button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.3s;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.task-actions button:hover {
+    background: rgba(0,0,0,0.05);
+    transform: rotate(15deg) scale(1.2);
+}
+
+.star {
+    color: #ffd43b;
+}
+
+.star.active {
+    color: #f08c00;
+    animation: starPulse 0.5s ease;
+}
+
+@keyframes starPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+.delete {
+    color: #ff6b6b;
+}
+
+.delete:hover {
+    color: #ff5252;
+    background: rgba(255, 107, 107, 0.1) !important;
+}
+
+/* Статистика */
+.stats {
+    display: flex;
+    gap: 30px;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #f8f9fa, #f1f3f5);
+    border-radius: 16px;
+    margin-top: 25px;
+    animation: fadeIn 0.8s ease;
+}
+
+.stats span {
+    font-weight: bold;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 18px;
+}
+
+/* О проекте */
+.about {
+    line-height: 1.7;
+    animation: fadeIn 0.5s ease;
+}
+
+.about h1 {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+.about h2 {
+    color: #764ba2;
+    margin: 25px 0 15px;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.about h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 3px;
+    animation: lineGrow 0.5s ease;
+}
+
+@keyframes lineGrow {
+    from { width: 0; }
+    to { width: 50px; }
+}
+
+.about ul {
+    margin-left: 25px;
+    margin-bottom: 25px;
+}
+
+.about li {
+    margin: 10px 0;
+    padding-left: 5px;
+    transition: transform 0.2s;
+}
+
+.about li:hover {
+    transform: translateX(5px);
+    color: #764ba2;
+}
+
+.version {
+    color: #868e96;
+    text-align: center;
+    margin-top: 40px;
+    padding: 15px;
+    border-top: 2px dashed #e0e0e0;
+    animation: pulse 2s infinite;
+}
+
+/* Настройки */
+.settings {
+    animation: fadeIn 0.5s ease;
+}
+
+.settings h1 {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 25px;
+    font-size: 32px;
+}
+
+.setting-item {
+    background: linear-gradient(135deg, #f8f9fa, #f1f3f5);
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.setting-item:hover {
+    transform: translateY(-5px);
+    border-color: #764ba2;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.setting-item label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #764ba2;
+    font-size: 18px;
+}
+
+.category-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.category-item:hover {
+    border-color: #667eea;
+    transform: translateX(5px);
+}
+
+.category-item button {
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.category-item button:hover {
+    background: #fff0f0;
+    transform: scale(1.2);
+}
+
+.add-category {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.add-category input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    transition: all 0.3s;
+}
+
+.add-category input:focus {
+    outline: none;
+    border-color: #764ba2;
+    box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+}
+
+.add-category button {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.add-category button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+.danger {
+    background: linear-gradient(135deg, #ff6b6b, #ff5252);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 15px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.danger:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 107, 107, 0.5);
+}
+
+.danger:active {
+    transform: translateY(0);
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .nav {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .add-task {
+        flex-direction: column;
+    }
+    
+    .add-task button {
+        width: 100%;
+    }
+    
+    .filters {
+        justify-content: center;
+    }
+    
+    .filter {
+        flex: 1;
+        text-align: center;
+    }
+    
+    .filters select {
+        width: 100%;
+    }
+    
+    .task-item {
+        flex-wrap: wrap;
+    }
+    
+    .task-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    .stats {
+        justify-content: center;
+    }
+}

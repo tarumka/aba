@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TwoDays</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Навигация -->
+        <div class="nav">
+            <a href="index.html" class="logo">TwoDays</a>
+            <div class="nav-links">
+                <a href="index.html" class="active">Задачи</a>
+                <a href="about.html">О проекте</a>
+                <a href="settings.html">Настройки</a>
+            </div>
+        </div>
+
+        <!-- Добавление задачи -->
+        <div class="add-task">
+            <input type="text" id="taskInput" placeholder="Новая задача...">
+            <select id="categorySelect">
+                <option>Работа</option>
+                <option>Личное</option>
+                <option>Учеба</option>
+            </select>
+            <select id="prioritySelect">
+                <option value="низкий">Низкий</option>
+                <option value="средний" selected>Средний</option>
+                <option value="высокий">Высокий</option>
+            </select>
+            <button id="addBtn">➕</button>
+        </div>
+
+        <!-- Фильтры -->
+        <div class="filters">
+            <button class="filter active" data-filter="all">Все</button>
+            <button class="filter" data-filter="active">Активные</button>
+            <button class="filter" data-filter="completed">Готово</button>
+            <select id="sortSelect">
+                <option value="new">Сначала новые</option>
+                <option value="old">Сначала старые</option>
+                <option value="important">Важные</option>
+            </select>
+        </div>
+
+        <!-- Список задач -->
+        <div id="taskList"></div>
+
+        <!-- Счетчик -->
+        <div class="stats" id="stats">
+            <span>Всего: <span id="totalCount">0</span></span>
+            <span>Активно: <span id="activeCount">0</span></span>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
